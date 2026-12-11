@@ -17,5 +17,19 @@ internal static class Program
         Console.WriteLine($"Разные счета: {first != another}");
         Console.WriteLine($"Equals: {first.Equals(same)}");
         Console.WriteLine($"Одинаковый хеш: {first.GetHashCode() == same.GetHashCode()}");
+        Console.WriteLine();
+        Console.WriteLine("Упражнение 12.2. Действия с дробями.");
+        Rational a = new Rational(1, 2);
+        Rational b = new Rational(2, 3);
+        Console.WriteLine($"{a} + {b} = {a + b}");
+        Console.WriteLine($"{a} - {b} = {a - b}");
+        Console.WriteLine($"{a} * {b} = {a * b}");
+        Console.WriteLine($"{a} / {b} = {a / b}");
+        Console.WriteLine($"{b} % {a} = {b % a}");
+        Console.WriteLine($"Равенство 1/2 и 2/4: {a == new Rational(2, 4)}");
+        Console.WriteLine($"a != b: {a != b}, a < b: {a < b}, b > a: {b > a}, a <= b: {a <= b}, b >= a: {b >= a}");
+        Console.WriteLine($"Число 2 как дробь: {(Rational)2}, целая часть b: {(int)b}");
+        Console.WriteLine($"Число 0.75 как дробь: {(Rational)0.75f}, a как float: {(float)a}");
+        Console.WriteLine($"После ++: {++a}, после --: {--a}");
     }
 }
