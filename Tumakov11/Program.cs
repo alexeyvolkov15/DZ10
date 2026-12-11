@@ -43,7 +43,7 @@ internal static class Program
 
         Console.WriteLine("История операций сохранена в файлы!");
 
-        Console.WriteLine("\nДомашнее задание 11.1. Создание и удаление зданий.");
+        Console.WriteLine("\nДомашние задания 11.1 и 11.2. Создание и удаление зданий.");
         int firstBuilding = Creator.CreateBuild();
         int secondBuilding = Creator.CreateBuild(28, 8, 96, 3);
         Creator.GetBuild(firstBuilding)?.Print();

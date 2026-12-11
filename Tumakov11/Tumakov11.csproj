@@ -7,5 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../BankLibrary/BankLibrary.csproj" />
+    <ProjectReference Include="../BuildingLibrary/BuildingLibrary.csproj" />
   </ItemGroup>
 </Project>
