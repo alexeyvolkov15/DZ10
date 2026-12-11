@@ -1,9 +1,45 @@
+using BankProject;
 namespace DZ10.Tumakov11;
 
 internal static class Program
 {
     private static void Main()
     {
+        Console.WriteLine("Упражнение 11.1. Создание и закрытие банковских счетов.");
+        BankAccountFactory factory = new BankAccountFactory();
 
+        int number1 = factory.CreateAccount(10000);
+        int number2 = factory.CreateAccount(5000, AccountType.Сберегательный);
+
+        BankAccount account1 = factory.GetAccount(number1)!;
+        BankAccount account2 = factory.GetAccount(number2)!;
+
+        account1.Print();
+        account2.Print();
+
+        Console.WriteLine("Пополнение первого счёта:");
+        account1.Deposit(2000);
+
+        Console.WriteLine("Снятие денег:");
+        account1.Removal(500);
+
+        Console.WriteLine("Перевод денег:");
+        account2.Transfer(account1, 1000);
+
+        Console.WriteLine("После операций:");
+
+        account1.Print();
+        account2.Print();
+
+        Console.WriteLine("История первого счёта:");
+        account1.PrintTransactions();
+
+        Console.WriteLine("История второго счёта:");
+        account2.PrintTransactions();
+
+        factory.CloseAccount(number1);
+        factory.CloseAccount(number2);
+
+        Console.WriteLine("История операций сохранена в файлы!");
     }
 }
