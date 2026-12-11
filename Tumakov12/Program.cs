@@ -31,5 +31,13 @@ internal static class Program
         Console.WriteLine($"Число 2 как дробь: {(Rational)2}, целая часть b: {(int)b}");
         Console.WriteLine($"Число 0.75 как дробь: {(Rational)0.75f}, a как float: {(float)a}");
         Console.WriteLine($"После ++: {++a}, после --: {--a}");
+        Console.WriteLine();
+        Console.WriteLine("Домашнее задание 12.1. Комплексные числа.");
+        ComplexNumber z = new ComplexNumber(2, 3);
+        ComplexNumber w = new ComplexNumber(1, -2);
+        Console.WriteLine($"({z}) + ({w}) = {z + w}");
+        Console.WriteLine($"({z}) - ({w}) = {z - w}");
+        Console.WriteLine($"({z}) * ({w}) = {z * w}");
+        Console.WriteLine($"Равенство с числом 2 + 3i: {z == new ComplexNumber(2, 3)}");
     }
 }
