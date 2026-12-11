@@ -5,7 +5,7 @@ internal static class Program
 {
     private static void Main()
     {
-        Console.WriteLine("Упражнение 11.1. Создание и закрытие банковских счетов.");
+        Console.WriteLine("Упражнения 11.1 и 11.2. Создание и закрытие банковских счетов.");
         BankAccountFactory factory = new BankAccountFactory();
 
         int number1 = factory.CreateAccount(10000);
