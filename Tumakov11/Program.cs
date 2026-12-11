@@ -1,4 +1,5 @@
 using BankProject;
+using BuildingProject;
 namespace DZ10.Tumakov11;
 
 internal static class Program
@@ -41,5 +42,14 @@ internal static class Program
         factory.CloseAccount(number2);
 
         Console.WriteLine("История операций сохранена в файлы!");
+
+        Console.WriteLine("\nДомашнее задание 11.1. Создание и удаление зданий.");
+        int firstBuilding = Creator.CreateBuild();
+        int secondBuilding = Creator.CreateBuild(28, 8, 96, 3);
+        Creator.GetBuild(firstBuilding)?.Print();
+        Creator.GetBuild(secondBuilding)?.Print();
+
+        Creator.RemoveBuild(firstBuilding);
+        Console.WriteLine("Первое здание удалено: " + (Creator.GetBuild(firstBuilding) == null));
     }
 }
