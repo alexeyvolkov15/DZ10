@@ -4,7 +4,7 @@ using System.IO;
 
 namespace BankProject
 {
-    public class BankAccount
+    public class BankAccount : IEquatable<BankAccount>
     {
         private static int count = 10000;
 
@@ -119,6 +119,39 @@ namespace BankProject
             Deposit(sum);
 
             Console.WriteLine("Перевод денег выполнен успешно");
+        }
+
+        public bool Equals(BankAccount? other)
+        {
+            return other is not null &&
+                   number == other.number &&
+                   balance == other.balance &&
+                   type == other.type;
+        }
+
+        public override bool Equals(object? obj)
+        {
+            return Equals(obj as BankAccount);
+        }
+
+        public override int GetHashCode()
+        {
+            return number.GetHashCode();
+        }
+
+        public static bool operator ==(BankAccount? left, BankAccount? right)
+        {
+            return object.Equals(left, right);
+        }
+
+        public static bool operator !=(BankAccount? left, BankAccount? right)
+        {
+            return !(left == right);
+        }
+
+        public override string ToString()
+        {
+            return $"Номер счёта: {number}, баланс: {balance}, тип: {type}";
         }
 
         public void Print()
