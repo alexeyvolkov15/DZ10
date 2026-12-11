@@ -39,5 +39,24 @@ internal static class Program
         Console.WriteLine($"({z}) - ({w}) = {z - w}");
         Console.WriteLine($"({z}) * ({w}) = {z * w}");
         Console.WriteLine($"Равенство с числом 2 + 3i: {z == new ComplexNumber(2, 3)}");
+        Console.WriteLine();
+        Console.WriteLine("Домашнее задание 12.2. Сортировка книг с помощью делегата.");
+        Book[] books =
+        {
+            new Book("Мёртвые души", "Николай Гоголь", "Азбука"),
+            new Book("Анна Каренина", "Лев Толстой", "Эксмо"),
+            new Book("Дубровский", "Александр Пушкин", "АСТ")
+        };
+        BookCollection collection = new BookCollection(books);
+
+        Console.WriteLine("По названию:");
+        collection.Sort(BookCollection.CompareByTitle);
+        collection.Print();
+        Console.WriteLine("По автору:");
+        collection.Sort(BookCollection.CompareByAuthor);
+        collection.Print();
+        Console.WriteLine("По издательству:");
+        collection.Sort(BookCollection.CompareByPublisher);
+        collection.Print();
     }
 }
